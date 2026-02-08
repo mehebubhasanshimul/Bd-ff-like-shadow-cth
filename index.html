@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF BD LIKE TOOLS</title>
+
+<style>
+:root{
+  --bg:#03050a;
+  --card:#0b1020e6;
+  --neon:#00f6ff;
+  --pink:#ff2bdc;
+  --green:#18ff92;
+  --text:#e6ecff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 15% 10%, #0b2a5a 0%, transparent 40%),
+    radial-gradient(1000px 600px at 85% 90%, #2a0b3a 0%, transparent 45%),
+    var(--bg);
+  overflow:hidden;
+}
+canvas{position:fixed; inset:0; z-index:0}
+
+.wrap{
+  position:relative; z-index:1;
+  min-height:100vh; display:flex;
+  align-items:center; justify-content:center;
+  padding:28px;
+}
+.card{
+  width:100%; max-width:620px;
+  background:linear-gradient(180deg,#0c132df2,#070a14f2);
+  border:1px solid #1b2a5a;
+  border-radius:22px;
+  padding:28px;
+  box-shadow:0 0 60px #00f6ff22, inset 0 0 30px #00f6ff11;
+  backdrop-filter: blur(10px);
+}
+.title{
+  font-size:30px; font-weight:800; text-align:center;
+  letter-spacing:.6px;
+  background:linear-gradient(90deg,var(--neon),var(--pink));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:0 0 22px #00f6ff66;
+}
+.sub{margin-top:8px; text-align:center; font-size:14px; opacity:.9}
+
+.field{margin-top:26px}
+label{font-size:13px; opacity:.85}
+input{
+  width:100%; margin-top:8px; padding:16px;
+  border-radius:14px; border:1px solid #1b2a5a;
+  background:#0b1020; color:var(--text); outline:none;
+  font-size:15px; box-shadow: inset 0 0 14px #000;
+}
+input:focus{border-color:var(--neon); box-shadow:0 0 0 2px #00f6ff22}
+
+.btn{
+  margin-top:18px; width:100%; padding:16px;
+  border:none; border-radius:16px; cursor:pointer;
+  font-weight:800; letter-spacing:.4px; color:#001018;
+  background:linear-gradient(90deg,var(--neon),var(--green));
+  box-shadow:0 12px 35px #00f6ff55;
+  position:relative; overflow:hidden;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(1px)}
+.btn .ripple{
+  position:absolute; border-radius:50%;
+  transform:scale(0); animation:ripple .6s linear;
+  background:#ffffff77;
+}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+
+.loader{display:none; margin-top:18px; text-align:center; font-size:14px}
+.spin{
+  width:30px;height:30px; margin:0 auto 10px;
+  border-radius:50%; border:3px solid #1b2a5a;
+  border-top-color:var(--neon);
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.result{
+  display:none; margin-top:18px; padding:14px;
+  border-radius:14px; font-size:15px;
+  border:1px solid #1b2a5a; animation:pop .35s ease-out;
+}
+.ok{background:#06241a; border-color:#18ff92; box-shadow:0 0 22px #18ff9233}
+.err{background:#2a0b18; border-color:#ff2b6a; box-shadow:0 0 22px #ff2b6a33}
+@keyframes pop{from{transform:scale(.96);opacity:.6}}
+
+.tg{
+  margin-top:22px; display:grid;
+  grid-template-columns:1fr 1fr; gap:12px;
+}
+.tg a{
+  text-decoration:none; text-align:center; padding:14px;
+  border-radius:14px; border:1px solid #1b2a5a;
+  background:#0b1020; color:var(--text); font-weight:600;
+  box-shadow: inset 0 0 12px #000;
+}
+.tg a:hover{border-color:var(--neon); box-shadow:0 0 20px #00f6ff33}
+
+.credit{
+  margin-top:26px; text-align:center; font-weight:800; font-size:15px;
+  background:linear-gradient(90deg,#ffb703,#00f6ff,#ff2bdc);
+  background-size:200% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:flow 3s linear infinite;
+  text-shadow:0 0 18px #00f6ff55;
+}
+@keyframes flow{to{background-position:-200% 0}}
+.foot{margin-top:8px; text-align:center; font-size:12px; opacity:.75}
+</style>
+</head>
+
+<body>
+<canvas id="p"></canvas>
+
+<div class="wrap">
+  <div class="card">
+    <div class="title">🔥 FF BD LIKE TOOLS</div>
+    <div class="sub">🇧🇩 Bangladeshi Server • Fast & Like</div>
+
+    <div class="field">
+      <label>🎮 Free Fire UID</label>
+      <input id="uid" placeholder="আপনার UID লিখুন">
+    </div>
+
+    <button class="btn" id="sendBtn">🚀 SEND REQUEST</button>
+
+    <div class="loader" id="loader">
+      <div class="spin"></div>
+      Request processing...
+    </div>
+
+    <div class="result ok" id="ok">✅ রিকোয়েস্ট সফল হয়েছে</div>
+    <div class="result err" id="err">❌ সমস্যা হয়েছে, আবার চেষ্টা করুন</div>
+
+    <div class="tg">
+      <a href="https://t.me/SHADOW_JOKER_CTH" target="_blank">💬 @SHADOW_JOKER_CTH</a>
+      <a href="https://t.me/shadow_joker_cyberteamhelp" target="_blank">📢 JOIN TELEGRAM</a>
+    </div>
+
+    <div class="credit">👑 Created by SHADOW JOKER 👑</div>
+    <div class="foot">⚡ Fast • 🔐 Secured • 🎨 Professional ©Copyright Cyber Team Help 2026</div>
+  </div>
+</div>
+
+<script>
+/* 🔒 HIDDEN API (UI-তে শো হবে না) */
+const API_ENDPOINT = "http://raiful.dddhp.icu/li.php?uid=";
+
+/* Ripple + Click */
+const btn=document.getElementById("sendBtn");
+btn.addEventListener("click",e=>{
+  const r=document.createElement("span");
+  const d=Math.max(btn.clientWidth,btn.clientHeight);
+  r.style.width=r.style.height=d+"px";
+  r.style.left=(e.offsetX-d/2)+"px";
+  r.style.top=(e.offsetY-d/2)+"px";
+  r.className="ripple";
+  btn.appendChild(r);
+  setTimeout(()=>r.remove(),600);
+  send();
+});
+
+function send(){
+  const uid=document.getElementById("uid").value.trim();
+  const loader=document.getElementById("loader");
+  const ok=document.getElementById("ok");
+  const err=document.getElementById("err");
+  ok.style.display=err.style.display="none";
+
+  if(!uid){
+    err.textContent="❗ UID ফাঁকা রাখা যাবে না";
+    err.style.display="block";
+    return;
+  }
+
+  loader.style.display="block";
+
+  fetch(API_ENDPOINT + encodeURIComponent(uid))
+    .then(res=>res.text()) // অনেক API JSON দেয় না
+    .then(()=>{
+      loader.style.display="none";
+      ok.style.display="block";
+    })
+    .catch(()=>{
+      loader.style.display="none";
+      err.textContent="❌ Server Error / Blocked";
+      err.style.display="block";
+    });
+}
+
+/* Particles */
+const c=document.getElementById("p"),x=c.getContext("2d");
+let w,h,pts=[];
+function rs(){w=c.width=innerWidth;h=c.height=innerHeight}
+addEventListener("resize",rs);rs();
+for(let i=0;i<100;i++)
+  pts.push({x:Math.random()*w,y:Math.random()*h,
+    vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6});
+(function loop(){
+  x.clearRect(0,0,w,h);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>w)p.vx*=-1;
+    if(p.y<0||p.y>h)p.vy*=-1;
+    x.fillStyle="#00f6ff66";
+    x.fillRect(p.x,p.y,1.6,1.6);
+  });
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
